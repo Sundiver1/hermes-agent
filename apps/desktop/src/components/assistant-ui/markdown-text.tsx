@@ -479,7 +479,11 @@ function MarkdownTextSurface({ containerClassName, containerProps, defer }: Mark
   return (
     <StreamdownTextPrimitive
       components={components}
-      containerClassName={cn(MARKDOWN_CONTAINER_CLASS_NAME, containerClassName)}
+      containerClassName={cn(
+        MARKDOWN_CONTAINER_CLASS_NAME,
+        /^\s*!?\[[^\]\n]*\]\([^\s]+\)\s*$/.test(text) && 'aui-single-attachment',
+        containerClassName
+      )}
       containerProps={containerProps}
       defer={defer}
       lineNumbers={false}
