@@ -310,7 +310,6 @@
     --dt-sidebar-border: var(--ui-stroke-secondary);
     --dt-user-bubble: var(--ui-chat-bubble-background);
     --dt-user-bubble-border: var(--ui-stroke-tertiary);
-    --dt-assistant-bubble: ; /* unset by default; assistant bubble opt-in surface */
 
     --dt-font-sans:
       'Segoe WPC', 'Segoe UI', -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif,
@@ -921,6 +920,22 @@ text-* variant utilities. */ .btn-arc {
 
 [data-slot='aui_assistant-message-root'] {
   width: 100%;
+}
+
+/* Paint each reply text part independently. A tool or sleep boundary can place
+   several text parts in one turn; the footer and tool rows keep their own surfaces. */
+@container style(--dt-assistant-bubble) {
+  [data-slot='aui_assistant-message-content'] > .aui-md:not([data-slot='aui_reasoning-text'], .aui-single-attachment:has(audio, video, img)) {
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.375rem 0.625rem;
+    border-radius: 0.625rem;
+    background-color: var(--dt-assistant-bubble);
+  }
+
+  [data-slot='aui_assistant-message-content'] > .aui-md ~ .aui-md {
+    margin-block-start: var(--paragraph-gap);
+  }
 }
 
 [data-slot='aui_assistant-message-content'] .aui-md,
